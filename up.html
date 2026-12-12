@@ -60,6 +60,14 @@ const SUBJECTS = {
     fields: [["Tugas",5], ["Kuis",25], ["UTS",10], ["UAS",10]],
     upWeight: 50,                         // bobot UP (%)
     upTargets: [["C",45]]                 // hasil terbaik setelah UP adalah C
+  },
+  matematika: {
+    name: "Matematika",
+    kind: "average",                      // nilai akhir = max(awal, (awal + UP) / 2)
+    fields: [["UTS",35], ["UAS",35], ["Tugas",10], ["Kuis",10], ["Proyek",10]],
+    grades: [["A",80], ["AB",73], ["B",65], ["BC",57], ["C",50], ["D",35], ["E",0]],
+    upBelow: 50,                          // tidak perlu UP jika nilai akhir awal sudah ≥ angka ini
+    upTargets: [["C",50], ["D",35]]       // hasil terbaik setelah UP adalah C
   }
 };
 
@@ -69,7 +77,7 @@ const fmt = n => Number(n).toLocaleString("id-ID",{maximumFractionDigits:2});
 let courseKey = "fisika", course = SUBJECTS.fisika;
 const values = {};                        // nilai yang diketik, disimpan per mata kuliah
 
-const fieldList = c => c.kind === "weighted"
+const fieldList = c => c.fields
   ? c.fields
   : [["UTS", c.examWeight], ["UAS", c.examWeight], ...c.others];
 
@@ -154,6 +162,27 @@ function resultWeighted(scores){
     <p class="hint">Setelah UP, indeks tertinggi yang bisa didapat adalah C.${over ? " Nilai di atas 100 hanya menunjukkan berapa yang dibutuhkan; nilai UP sebenarnya maksimal 100." : ""}</p>`;
 }
 
+/* ===== Jenis "average" (Matematika): nilai akhir = max(awal, (awal + UP) / 2) ===== */
+function resultAverage(scores){
+  const na = scores.reduce((sum, s, i) => sum + s * course.fields[i][1] / 100, 0);   // nilai akhir awal
+  const head = `<h2>Nilai akhir awal</h2><div class="big">${fmt(na)}</div><p>Indeks: <b>${gradeOf(na)}</b></p>`;
+  if(na >= course.upBelow){
+    return head + `<span class="status possible">TIDAK PERLU UP</span><p>Nilai akhirmu sudah C atau lebih, jadi UP tidak diperlukan.</p>`;
+  }
+  const rows = course.upTargets
+    .map(([label, min]) => ({ label, min, raw: 2 * min - na }))      // (awal + UP) / 2 >= min
+    .filter(r => na < r.min);
+  const cards = rows.map(r => {
+    const ok = r.raw <= 100 + 1e-9;
+    return `<div class="metric"><span>Untuk indeks ${r.label} (nilai akhir ≥ ${r.min})</span><strong>${fmt(r.raw)}</strong><div class="status ${ok ? "possible" : "impossible"}">${ok ? "MUNGKIN" : "TIDAK MUNGKIN"}</div></div>`;
+  }).join("");
+  const over = rows.some(r => r.raw > 100 + 1e-9) ? " Nilai di atas 100 hanya menunjukkan berapa yang dibutuhkan; nilai UP sebenarnya maksimal 100." : "";
+  return head + `<span class="status possible">BERHAK UP</span>
+    <h2 style="margin-top:10px">Nilai UP yang dibutuhkan</h2>
+    <div class="summary">${cards}</div>
+    <p class="hint">Nilai akhir = yang lebih besar antara nilai akhir awal dan rata-rata (nilai akhir awal + UP), jadi UP tidak pernah menurunkan nilaimu. Setelah UP, indeks tertinggi yang bisa didapat adalah C.${over}</p>`;
+}
+
 /* ===== Hitung & tampilkan ===== */
 function calculate(){
   const scores = readScores();
@@ -171,7 +200,8 @@ function calculate(){
     $("result").innerHTML = `<h2>Belum lengkap</h2><p class="muted">Masih ada <b>${missing}</b> nilai yang belum diisi.</p>`;
     return;
   }
-  $("result").innerHTML = course.kind === "weighted" ? resultWeighted(scores) : resultReexam(scores);
+  const renderers = { reexam: resultReexam, weighted: resultWeighted, average: resultAverage };
+  $("result").innerHTML = renderers[course.kind](scores);
 }
 
 /* ===== Event ===== */
