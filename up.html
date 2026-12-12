@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Kalkulator UP</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#19263b;--line:#2a3a52;--text:#edf3fb;--muted:#a5b4c9;--accent:#8ab4ff;--good:#7ee0b0;--bad:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#111b2d);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh;padding:24px 14px}
+main{max-width:760px;margin:auto}.eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:.35rem 0;display:flex;align-items:center;gap:12px;}p{line-height:1.5}.muted{color:var(--muted)}.panel{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 10px 30px #0002}.step{font-size:.8rem;color:var(--accent);font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}label{display:block;font-weight:650;margin-bottom:7px}select,input[type=number]{width:100%;background:#0b1424;border:1px solid #3a4b64;color:var(--text);border-radius:10px;padding:12px;font:inherit}select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}.subject-grid,.target-grid,.score-grid{display:grid;gap:10px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.target-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}.choice{border:1px solid var(--line);background:#0d1728;color:var(--text);padding:12px 4px;border-radius:10px;font-weight:750;font-size:1rem;cursor:pointer}.choice.active{background:var(--accent);color:#102039;border-color:var(--accent)}.subject-btn{text-align:left;padding:14px}.subject-btn small{display:block;font-weight:450;color:var(--muted);margin-top:4px}.subject-btn.active small{color:#263e5f}.score-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.score-field{background:#0d1728;border:1px solid var(--line);border-radius:12px;padding:12px}.score-field label{font-size:.92rem}.weight{color:var(--muted);font-size:.78rem;font-weight:500}.hint{font-size:.85rem;color:var(--muted);margin:10px 0 0}.result{padding:18px;border-radius:14px;background:#0c1728;border:1px solid var(--line);margin-top:14px}.result h2{margin:0 0 5px;font-size:1.1rem}.big{font-size:2rem;font-weight:850;letter-spacing:-.03em}.status{display:inline-block;font-weight:850;padding:7px 11px;border-radius:8px;margin:8px 0}.possible{background:#143b31;color:var(--good)}.impossible{background:#451f2a;color:var(--bad)}.bar-row{margin:18px 0}.bar-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:650}.bar-head strong{font-size:1.1rem;color:var(--accent)}input[type=range]{width:100%;accent-color:var(--accent);margin:14px 0 4px}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.metric{background:#142239;border-radius:12px;padding:13px}.metric span{display:block;color:var(--muted);font-size:.8rem}.metric strong{font-size:1.25rem}.hidden{display:none!important}.footer{font-size:.8rem;color:var(--muted);text-align:center;margin:26px 0}.warning{color:#ffd38a}.component-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:.78rem}
+@media(max-width:480px){body{padding:18px 10px}.panel{padding:15px}.target-grid{gap:5px}.choice{font-size:.9rem;padding:11px 2px}.score-grid{gap:8px}.score-field{padding:10px}.big{font-size:1.7rem}}
+.topnav{display:flex;gap:8px;margin:0 0 18px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.topnav a{flex:1;text-align:center;padding:10px 8px;border-radius:9px;color:var(--muted);font-weight:700;font-size:.92rem;text-decoration:none}
+.topnav a:hover{color:var(--text)}
+.topnav a[aria-current="page"]{background:var(--accent);color:var(--onaccent,#102039)}</style>
+</head>
+<body>
+<main>
+  <nav class="topnav" aria-label="Pilih kalkulator">
+    <a href="index.html">Kalkulator Nilai</a>
+    <a href="ip-tpb.html">Kalkulator IP TPB</a>
+    <a href="up.html" aria-current="page">Kalkulator UP</a>
+  </nav>
+  <div class="eyebrow">ITB · Academic helper</div>
+  <h1>
+    <img src="header.png" alt="Header Icon" style="height:40px; border-radius:8px;">
+    Kalkulator UP
+  </h1>
+  <p class="muted">Masukkan nilai yang sudah kamu punya, lalu lihat berapa nilai Ujian Perbaikan (UP) yang dibutuhkan.</p>
+
+  <section class="panel">
+    <div class="step">Masukkan nilai (0–100) · <span id="courseName"></span></div>
+    <div id="scoreFields" class="score-grid"></div>
+    <div class="score-field" style="margin-top:10px">
+      <label for="hadir" style="margin:0"><input type="checkbox" id="hadir" checked style="margin-right:8px">Kehadiranku sudah ≥ <span id="minHadir"></span>%</label>
+    </div>
+    <div id="result" class="result" aria-live="polite"><p class="muted">Isi nilai untuk melihat hasil perhitungan.</p></div>
+  </section>
+  <div class="footer">Perhitungan berjalan di browser kamu. Nilai tidak dikirim ke server.</div>
+</main>
+
+<script>
+/* ===== Konfigurasi aturan (edit di sini) ===== */
+const SUBJECTS = {
+  fisika: {
+    name: "Fisika Dasar I",
+    examWeight: 30,
+    others: [["Tugas", 15], ["Kuis", 15], ["Proyek", 10]],
+    grades: [["A",75], ["AB",68], ["B",60], ["BC",55], ["C",50], ["D",45], ["E",0]],
+    upBelow: 50,
+    upTargets: [["C",50], ["D",45]],
+    minAttendance: 70
+  }
+};
+
+/* ===== Bantuan & tampilan input ===== */
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("id-ID",{maximumFractionDigits:2});
+const course = SUBJECTS.fisika;
+
+const fieldList = c => [
+  ["UTS", c.examWeight],
+  ["UAS", c.examWeight],
+  ...c.others
+];
+
+function renderFields(){
+  $("courseName").textContent = course.name;
+  $("minHadir").textContent = course.minAttendance;
+  $("scoreFields").innerHTML = fieldList(course).map(([name,w],i) =>
+    `<div class="score-field"><label for="f${i}">${name} <span class="weight">· ${fmt(w)}%</span></label><input id="f${i}" type="number" min="0" max="100" step="any" placeholder="0–100" inputmode="decimal"></div>`
+  ).join("");
+}
+renderFields();
+
+/* ===== Baca nilai & hitung AA1 ===== */
+const readScores = () => fieldList(course).map((_, i) => {
+  const v = $("f" + i).value.trim();
+  return v === "" ? null : Number(v);
+});
+
+const calcAA1 = scores => {
+  const weights = fieldList(course).map(([, w]) => w);
+  return scores.reduce((sum, s, i) => sum + s * weights[i] / 100, 0);
+};
+
+const gradeOf = score => course.grades.find(([, min]) => score + 1e-9 >= min)[0];
+
+function upSection(scores){
+  const { small } = examParts(scores);
+  const rows = course.upTargets
+    .map(([label, min]) => ({ label, min, ...neededUP(scores, min) }))
+    .filter(r => !r.already);
+  const cards = rows.map(r => `<div class="metric"><span>Untuk indeks ${r.label} (AA2 ≥ ${r.min})</span><strong>${r.possible ? fmt(r.need) : "lebih dari 100"}</strong><div class="status ${r.possible ? "possible" : "impossible"}">${r.possible ? "MUNGKIN" : "TIDAK MUNGKIN"}</div></div>`).join("");
+  return `<span class="status possible">BERHAK UP</span>
+    <h2 style="margin-top:10px">Nilai UP yang dibutuhkan</h2>
+    <div class="summary">${cards}</div>
+    <p class="hint">UP menggantikan nilai ujian terendahmu (${fmt(small)}) hanya kalau nilainya lebih tinggi. Setelah UP, indeks tertinggi yang bisa didapat adalah C.</p>`;
+}
+
+function calculate(){
+  const scores = readScores();
+  const missing = scores.filter(s => s === null).length;
+  const invalid = scores.some(s => s !== null && !(s >= 0 && s <= 100));
+  if(invalid){
+    $("result").innerHTML = `<h2>Periksa nilai</h2><p>Semua nilai harus berada pada rentang 0–100.</p>`;
+    return;
+  }
+  if(missing){
+    $("result").innerHTML = `<h2>Belum lengkap</h2><p class="muted">Masih ada <b>${missing}</b> nilai yang belum diisi.</p>`;
+    return;
+  }
+  const aa1 = calcAA1(scores);
+  const hadir = $("hadir").checked;
+  const grade = hadir ? gradeOf(aa1) : "E";
+  let html = `<h2>Angka akhir (AA1)</h2><div class="big">${fmt(aa1)}</div><p>Indeks: <b>${grade}</b></p>`;
+  if(!hadir){
+    html += `<p class="warning">Kehadiran di bawah ${course.minAttendance}%: menurut aturan nilai akhir otomatis E, berapa pun nilai ujianmu.</p>`;
+  } else if(aa1 >= course.upBelow){
+    html += `<span class="status possible">TIDAK PERLU UP</span><p>Menurut aturan, UP hanya untuk yang mendapat D atau E.</p>`;
+  } else {
+    html += upSection(scores);
+  }
+  $("result").innerHTML = html;
+}
+$("hadir").addEventListener("change", calculate);
+$("scoreFields").addEventListener("input", calculate);
+/* ===== Hitung nilai UP (AU3) yang dibutuhkan ===== */
+/* Aturan: yang dipakai adalah 2 nilai ujian terbesar dari 3 ujian (AU1, AU2, AU3) */
+const examParts = scores => {
+  const weights = fieldList(course).map(([, w]) => w);
+  const rest = scores.slice(2).reduce((sum, s, i) => sum + s * weights[i + 2] / 100, 0); // AT + AK + LCE
+  return { big: Math.max(scores[0], scores[1]), small: Math.min(scores[0], scores[1]), rest };
+};
+
+const calcAA2 = (scores, au3) => {
+  const { big, small, rest } = examParts(scores);
+  return course.examWeight / 100 * (big + Math.max(au3, small)) + rest;
+};
+
+const neededUP = (scores, target) => {
+  const { big, small, rest } = examParts(scores);
+  const need = (target - rest) * 100 / course.examWeight - big;
+  return { need: Math.max(0, need), already: need <= small + 1e-9, possible: need <= 100 + 1e-9 };
+};
+</script>
+</body>
+</html>
