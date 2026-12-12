@@ -30,11 +30,13 @@ main{max-width:760px;margin:auto}.eyebrow{color:var(--accent);font-size:.8rem;le
   <p class="muted">Masukkan nilai yang sudah kamu punya, lalu lihat berapa nilai Ujian Perbaikan (UP) yang dibutuhkan.</p>
 
   <section class="panel">
+    <div class="step">Pilih mata kuliah</div>
+    <div class="subject-grid" id="subjectButtons"></div>
+  </section>
+
+  <section class="panel">
     <div class="step">Masukkan nilai (0–100) · <span id="courseName"></span></div>
     <div id="scoreFields" class="score-grid"></div>
-    <div class="score-field" style="margin-top:10px">
-      <label for="hadir" style="margin:0"><input type="checkbox" id="hadir" checked style="margin-right:8px">Kehadiranku sudah ≥ <span id="minHadir"></span>%</label>
-    </div>
     <div id="result" class="result" aria-live="polite"><p class="muted">Isi nilai untuk melihat hasil perhitungan.</p></div>
   </section>
   <div class="footer">Perhitungan berjalan di browser kamu. Nilai tidak dikirim ke server.</div>
@@ -45,60 +47,114 @@ main{max-width:760px;margin:auto}.eyebrow{color:var(--accent);font-size:.8rem;le
 const SUBJECTS = {
   fisika: {
     name: "Fisika Dasar I",
-    examWeight: 30,
+    kind: "reexam",                       // UP = Ujian III: dipakai 2 nilai ujian terbesar dari 3
+    examWeight: 30,                       // bobot tiap ujian (UTS dan UAS)
     others: [["Tugas", 15], ["Kuis", 15], ["Proyek", 10]],
     grades: [["A",75], ["AB",68], ["B",60], ["BC",55], ["C",50], ["D",45], ["E",0]],
-    upBelow: 50,
-    upTargets: [["C",50], ["D",45]],
-    minAttendance: 70
+    upBelow: 50,                          // berhak UP jika AA1 di bawah angka ini
+    upTargets: [["C",50], ["D",45]]       // hasil terbaik setelah UP adalah C
+  },
+  kimia: {
+    name: "Kimia",
+    kind: "weighted",                     // UP = satu komponen berbobot
+    fields: [["Tugas",5], ["Kuis",25], ["UTS",10], ["UAS",10]],
+    upWeight: 50,                         // bobot UP (%)
+    upTargets: [["C",45]]                 // hasil terbaik setelah UP adalah C
   }
 };
 
-/* ===== Bantuan & tampilan input ===== */
+/* ===== Bantuan & tampilan ===== */
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n).toLocaleString("id-ID",{maximumFractionDigits:2});
-const course = SUBJECTS.fisika;
+let courseKey = "fisika", course = SUBJECTS.fisika;
+const values = {};                        // nilai yang diketik, disimpan per mata kuliah
 
-const fieldList = c => [
-  ["UTS", c.examWeight],
-  ["UAS", c.examWeight],
-  ...c.others
-];
+const fieldList = c => c.kind === "weighted"
+  ? c.fields
+  : [["UTS", c.examWeight], ["UAS", c.examWeight], ...c.others];
+
+function renderSubjects(){
+  $("subjectButtons").innerHTML = Object.entries(SUBJECTS).map(([key, s]) =>
+    `<button type="button" class="choice subject-btn ${key === courseKey ? "active" : ""}" data-subject="${key}">${s.name}<small>${fieldList(s).map(f => f[0]).join(" · ")}</small></button>`
+  ).join("");
+}
 
 function renderFields(){
   $("courseName").textContent = course.name;
-  $("minHadir").textContent = course.minAttendance;
-  $("scoreFields").innerHTML = fieldList(course).map(([name,w],i) =>
-    `<div class="score-field"><label for="f${i}">${name} <span class="weight">· ${fmt(w)}%</span></label><input id="f${i}" type="number" min="0" max="100" step="any" placeholder="0–100" inputmode="decimal"></div>`
+  const saved = values[courseKey] || {};
+  $("scoreFields").innerHTML = fieldList(course).map(([name, w], i) =>
+    `<div class="score-field"><label for="f${i}">${name} <span class="weight">· ${fmt(w)}%</span></label><input id="f${i}" data-i="${i}" type="number" min="0" max="100" step="any" placeholder="0–100" inputmode="decimal" value="${saved[i] ?? ""}"></div>`
   ).join("");
 }
-renderFields();
 
-/* ===== Baca nilai & hitung AA1 ===== */
+/* ===== Baca nilai ===== */
 const readScores = () => fieldList(course).map((_, i) => {
   const v = $("f" + i).value.trim();
   return v === "" ? null : Number(v);
 });
 
+/* ===== Jenis "reexam" (Fisika): UP = Ujian III ===== */
 const calcAA1 = scores => {
   const weights = fieldList(course).map(([, w]) => w);
   return scores.reduce((sum, s, i) => sum + s * weights[i] / 100, 0);
 };
-
 const gradeOf = score => course.grades.find(([, min]) => score + 1e-9 >= min)[0];
+
+/* Aturan: yang dipakai adalah 2 nilai ujian terbesar dari 3 ujian (AU1, AU2, AU3) */
+const examParts = scores => {
+  const weights = fieldList(course).map(([, w]) => w);
+  const rest = scores.slice(2).reduce((sum, s, i) => sum + s * weights[i + 2] / 100, 0);
+  return { big: Math.max(scores[0], scores[1]), small: Math.min(scores[0], scores[1]), rest };
+};
+const neededUP = (scores, target) => {
+  const { big, small, rest } = examParts(scores);
+  const need = (target - rest) * 100 / course.examWeight - big;
+  return { need: Math.max(0, need), already: need <= small + 1e-9, possible: need <= 100 + 1e-9 };
+};
 
 function upSection(scores){
   const { small } = examParts(scores);
   const rows = course.upTargets
     .map(([label, min]) => ({ label, min, ...neededUP(scores, min) }))
     .filter(r => !r.already);
-  const cards = rows.map(r => `<div class="metric"><span>Untuk indeks ${r.label} (AA2 ≥ ${r.min})</span><strong>${r.possible ? fmt(r.need) : "lebih dari 100"}</strong><div class="status ${r.possible ? "possible" : "impossible"}">${r.possible ? "MUNGKIN" : "TIDAK MUNGKIN"}</div></div>`).join("");
+  const cards = rows.map(r => `<div class="metric"><span>Untuk indeks ${r.label} (AA2 ≥ ${r.min})</span><strong>${fmt(r.need)}</strong><div class="status ${r.possible ? "possible" : "impossible"}">${r.possible ? "MUNGKIN" : "TIDAK MUNGKIN"}</div></div>`).join("");
+  const over = rows.some(r => !r.possible) ? " Nilai di atas 100 hanya menunjukkan berapa yang dibutuhkan; nilai UP sebenarnya maksimal 100." : "";
   return `<span class="status possible">BERHAK UP</span>
     <h2 style="margin-top:10px">Nilai UP yang dibutuhkan</h2>
     <div class="summary">${cards}</div>
-    <p class="hint">UP menggantikan nilai ujian terendahmu (${fmt(small)}) hanya kalau nilainya lebih tinggi. Setelah UP, indeks tertinggi yang bisa didapat adalah C.</p>`;
+    <p class="hint">UP menggantikan nilai ujian terendahmu (${fmt(small)}) hanya kalau nilainya lebih tinggi. Setelah UP, indeks tertinggi yang bisa didapat adalah C.${over}</p>`;
 }
 
+function resultReexam(scores){
+  const aa1 = calcAA1(scores);
+  let html = `<h2>Angka akhir (AA1)</h2><div class="big">${fmt(aa1)}</div><p>Indeks: <b>${gradeOf(aa1)}</b></p>`;
+  html += aa1 >= course.upBelow
+    ? `<span class="status possible">TIDAK PERLU UP</span><p>Menurut aturan, UP hanya untuk yang mendapat D atau E.</p>`
+    : upSection(scores);
+  return html;
+}
+
+/* ===== Jenis "weighted" (Kimia): UP = komponen berbobot ===== */
+function resultWeighted(scores){
+  const known = scores.reduce((sum, s, i) => sum + s * course.fields[i][1] / 100, 0);
+  const maxKnown = course.fields.reduce((sum, [, w]) => sum + w, 0);
+  let over = false;
+  const cards = course.upTargets.map(([label, min]) => {
+    const raw = (min - known) * 100 / course.upWeight;      // UP minimum (bisa di atas 100)
+    const done = raw <= 0, ok = raw <= 100 + 1e-9;
+    if(!ok) over = true;
+    const tag = done ? "SUDAH TERCAPAI" : ok ? "MUNGKIN" : "TIDAK MUNGKIN";
+    return `<div class="metric"><span>Untuk indeks ${label} (nilai akhir ≥ ${min})</span><strong>${fmt(Math.max(0, raw))}</strong><div class="status ${ok ? "possible" : "impossible"}">${tag}</div></div>`;
+  }).join("");
+  return `<h2>Sumbangan nilai sementara</h2>
+    <div class="big">${fmt(known)}</div>
+    <p class="muted">dari maksimal ${fmt(maxKnown)} (UP berbobot ${fmt(course.upWeight)}%)</p>
+    <h2 style="margin-top:14px">Nilai UP yang dibutuhkan</h2>
+    <div class="summary">${cards}</div>
+    <p class="hint">Setelah UP, indeks tertinggi yang bisa didapat adalah C.${over ? " Nilai di atas 100 hanya menunjukkan berapa yang dibutuhkan; nilai UP sebenarnya maksimal 100." : ""}</p>`;
+}
+
+/* ===== Hitung & tampilkan ===== */
 function calculate(){
   const scores = readScores();
   const missing = scores.filter(s => s === null).length;
@@ -107,43 +163,31 @@ function calculate(){
     $("result").innerHTML = `<h2>Periksa nilai</h2><p>Semua nilai harus berada pada rentang 0–100.</p>`;
     return;
   }
+  if(missing === scores.length){
+    $("result").innerHTML = `<p class="muted">Isi nilai untuk melihat hasil perhitungan.</p>`;
+    return;
+  }
   if(missing){
     $("result").innerHTML = `<h2>Belum lengkap</h2><p class="muted">Masih ada <b>${missing}</b> nilai yang belum diisi.</p>`;
     return;
   }
-  const aa1 = calcAA1(scores);
-  const hadir = $("hadir").checked;
-  const grade = hadir ? gradeOf(aa1) : "E";
-  let html = `<h2>Angka akhir (AA1)</h2><div class="big">${fmt(aa1)}</div><p>Indeks: <b>${grade}</b></p>`;
-  if(!hadir){
-    html += `<p class="warning">Kehadiran di bawah ${course.minAttendance}%: menurut aturan nilai akhir otomatis E, berapa pun nilai ujianmu.</p>`;
-  } else if(aa1 >= course.upBelow){
-    html += `<span class="status possible">TIDAK PERLU UP</span><p>Menurut aturan, UP hanya untuk yang mendapat D atau E.</p>`;
-  } else {
-    html += upSection(scores);
-  }
-  $("result").innerHTML = html;
+  $("result").innerHTML = course.kind === "weighted" ? resultWeighted(scores) : resultReexam(scores);
 }
-$("hadir").addEventListener("change", calculate);
-$("scoreFields").addEventListener("input", calculate);
-/* ===== Hitung nilai UP (AU3) yang dibutuhkan ===== */
-/* Aturan: yang dipakai adalah 2 nilai ujian terbesar dari 3 ujian (AU1, AU2, AU3) */
-const examParts = scores => {
-  const weights = fieldList(course).map(([, w]) => w);
-  const rest = scores.slice(2).reduce((sum, s, i) => sum + s * weights[i + 2] / 100, 0); // AT + AK + LCE
-  return { big: Math.max(scores[0], scores[1]), small: Math.min(scores[0], scores[1]), rest };
-};
 
-const calcAA2 = (scores, au3) => {
-  const { big, small, rest } = examParts(scores);
-  return course.examWeight / 100 * (big + Math.max(au3, small)) + rest;
-};
+/* ===== Event ===== */
+$("subjectButtons").addEventListener("click", e => {
+  const b = e.target.closest("[data-subject]"); if(!b) return;
+  courseKey = b.dataset.subject; course = SUBJECTS[courseKey];
+  renderSubjects(); renderFields(); calculate();
+});
+$("scoreFields").addEventListener("input", e => {
+  const inp = e.target.closest("[data-i]"); if(!inp) return;
+  (values[courseKey] = values[courseKey] || {})[inp.dataset.i] = inp.value;
+  calculate();
+});
 
-const neededUP = (scores, target) => {
-  const { big, small, rest } = examParts(scores);
-  const need = (target - rest) * 100 / course.examWeight - big;
-  return { need: Math.max(0, need), already: need <= small + 1e-9, possible: need <= 100 + 1e-9 };
-};
+renderSubjects();
+renderFields();
 </script>
 </body>
 </html>
