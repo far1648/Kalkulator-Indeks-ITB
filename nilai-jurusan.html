@@ -34,13 +34,13 @@ main{max-width:760px;margin:auto}.eyebrow{color:var(--accent);font-size:.8rem;le
   <p class="muted">Pilih fakultas, jurusan, dan semester, lalu pilih mata kuliahnya. Masukkan nilai yang sudah kamu punya untuk mencari nilai yang dibutuhkan.</p>
 
   <section class="panel">
-    <div class="step">01 · Pilih fakultas, jurusan, semester</div>
-    <div class="pick-grid">
-      <div><label for="selFakultas">Fakultas</label><select id="selFakultas"></select></div>
-      <div><label for="selJurusan">Jurusan</label><select id="selJurusan" disabled></select></div>
-      <div><label for="selSemester">Semester</label><select id="selSemester" disabled></select></div>
-    </div>
-  </section>
+  <div class="step">01 · Pilih semester, fakultas, jurusan</div>
+  <div class="pick-grid">
+    <div><label for="selSemester">Semester</label><select id="selSemester"></select></div>
+    <div><label for="selFakultas">Fakultas</label><select id="selFakultas"></select></div>
+    <div><label for="selJurusan">Jurusan</label><select id="selJurusan" disabled></select></div>
+  </div>
+</section>
 
   <section class="panel hidden" id="coursePanel">
     <div class="step">02 · Pilih mata kuliah</div>
@@ -238,14 +238,18 @@ const TREE = {
     "SITH-S": {
         name: "Sekolah Ilmu dan Teknologi Hayati - Sains",
         jurusan: {
-            "Biologi": {
-                semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
-                }
-            },
             "Mikrobiologi": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["WI2001", "WI2002", "WI2003", "WI2004", "WI2005", "BI1201", "BI1203", "BM1201", "KI1203"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Biologi": {
+                semester: {
+                    1: [], 
+                    2: ["BI1201", "BI1203", "WI2002", "BI1204", "WI2001", "WI2005", "WI2004", "KI1203"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             }
         }
@@ -255,22 +259,30 @@ const TREE = {
         jurusan: {
             "Rekayasa Hayati": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["BE1201", "WI2001", "WI2005", "WI2003", "BI1202", "MA1201", "KI1201"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Rekayasa Pertanian": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["BA1203", "WI2001", "WI2005", "WI2006", "BI1202", "WI2002"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Rekayasa Kehutanan": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["WI2001", "WI2005", "WI2004", "BI1202", "BW1201", "BW1202", "KI1201"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Teknologi Pasca Panen": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["PP1201", "BI1202", "WI2001", "WI2002", "WI2005", "WI2006"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             }
         }
@@ -280,12 +292,16 @@ const TREE = {
         jurusan: {
             "Sains dan Teknologi Farmasi": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["WI2001", "WI2002", "WI2003", "WI2005", "WI2006", "FA1201", "FA1221", "FA1241"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Farmasi Klinik dan Komunitas": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["FA1201", "FA1221", "FA1241", "WI2001", "WI2002", "WI2003", "WI2005", "WI2006"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             }
         }
@@ -295,22 +311,30 @@ const TREE = {
         jurusan: {
             "Teknik Pertambangan": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["WI2005", "WI2002", "MA1204", "FI1201", "KI1201", "WI2001", "WI2003", "GL1201"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Teknik Perminyakan": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["WI2004", "WI2005", "WI2002", "MG2031", "MA1204", "WI2001", "GL1201"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Teknik Geofisika": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["TG1201", "GL1201", "MA1204", "WI2001", "WI2005", "WI2002", "WI2003"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Teknik Metalurgi": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["MA1201", "FI1201", "KI1201", "WI2001", "WI2003", "WI2004", "WI2005"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
         }
@@ -320,22 +344,30 @@ const TREE = {
         jurusan: {
             "Teknik Geologi": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: [], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Meteorologi": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: [], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Oseanografi": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: [], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Teknik Geodesi dan Geomatika": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: [], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             }
         }
@@ -555,30 +587,39 @@ function resetCourse() {
   $("subjectButtons").innerHTML = "";
 }
 
-function onFakultas() {
-  resetCourse();
+const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+// Isi ulang dropdown semester tanpa menghilangkan pilihan yang sudah ada
+function refreshSemesterOptions() {
+  const sel = $("selSemester");
+  const current = sel.value;
   const fac = TREE[$("selFakultas").value];
-  fillSelect($("selSemester"), "Pilih semester", []);
-  if (!fac) { fillSelect($("selJurusan"), "Pilih jurusan", []); return; }
+  const jur = fac && fac.jurusan[$("selJurusan").value];
+  fillSelect(sel, "Pilih semester", SEMESTERS.map(s => {
+    const empty = jur && !availableCourses(jur.semester[s]).length;
+    return [s, `Semester ${s}` + (empty ? " (belum ada data)" : "")];
+  }));
+  sel.value = current;
+}
+
+function onFakultas() {
+  const fac = TREE[$("selFakultas").value];
   fillSelect($("selJurusan"), "Pilih jurusan",
-    Object.keys(fac.jurusan).map(j => [j, j]));
-  autoPickIfSingle($("selJurusan"), onJurusan);
+    fac ? Object.keys(fac.jurusan).map(j => [j, j]) : []);
+  onJurusan();
 }
 
 function onJurusan() {
-  resetCourse();
-  const fac = TREE[$("selFakultas").value];
-  const jur = fac && fac.jurusan[$("selJurusan").value];
-  if (!jur) { fillSelect($("selSemester"), "Pilih semester", []); return; }
-  fillSelect($("selSemester"), "Pilih semester",
-    Object.entries(jur.semester).map(([s, list]) =>
-      [s, `Semester ${s}` + (list.length ? "" : " (belum ada data)")]));
+  refreshSemesterOptions();
+  onSemester(); // tampilkan matkul kalau semester sudah dipilih duluan
 }
 
 // Kalau pilihannya cuma satu, langsung dipilihkan supaya tidak perlu klik lagi
 function autoPickIfSingle(sel, handler) {
   if (sel.options.length === 2) { sel.selectedIndex = 1; handler(); }
 }
+// Ambil hanya kode matkul yang datanya sudah ada di COURSES
+const availableCourses = list => list.filter(key => COURSES[key]);
 
 function onSemester() {
   resetCourse();
@@ -586,10 +627,9 @@ function onSemester() {
   const jur = fac && fac.jurusan[$("selJurusan").value];
   const sem = $("selSemester").value;
   if (!jur || !sem) return;
-  const list = jur.semester[sem];
+  const list = availableCourses(jur.semester[sem]);
   $("coursePanel").classList.remove("hidden");
   if (!list.length) {
-    $("subjectButtons").innerHTML = "";
     $("subjectInfo").innerHTML = sem === "1"
       ? `Semester 1 adalah TPB. Gunakan tab <a href="index.html" style="color:var(--accent)">Nilai TPB</a>.`
       : `Belum ada mata kuliah dengan perhitungan nilai publik untuk semester ini.`;
@@ -606,6 +646,7 @@ function onSemester() {
 function initPicker() {
   fillSelect($("selFakultas"), "Pilih fakultas",
     Object.entries(TREE).map(([k, f]) => [k, `${k} · ${f.name}`]));
+  refreshSemesterOptions();
   $("selFakultas").addEventListener("change", onFakultas);
   $("selJurusan").addEventListener("change", onJurusan);
   $("selSemester").addEventListener("change", onSemester);
@@ -763,7 +804,43 @@ function calculate() {
   s2.addEventListener("input", () => update(2));
   update(0);
 }
+const STORE_KEY = "nilaiJurusan.pilihan";
 
+function savePicks() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      semester: $("selSemester").value,
+      fakultas: $("selFakultas").value,
+      jurusan: $("selJurusan").value,
+      matkul: subjectKey,
+      target
+    }));
+  } catch (e) {} // penyimpanan diblokir browser: abaikan
+}
+
+function restorePicks() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) {}
+  if (!saved) return;
+
+  if (INDEXES.some(i => i.label === saved.target)) target = saved.target;
+
+  // Urutannya penting: jurusan baru punya opsi setelah fakultas diproses
+  $("selSemester").value = saved.semester || "";
+  $("selFakultas").value = saved.fakultas || "";
+  onFakultas();
+  $("selJurusan").value = saved.jurusan || "";
+  onJurusan();
+
+  // Pilih matkul hanya kalau tombolnya memang tampil
+  const shown = [...document.querySelectorAll("[data-subject]")];
+  if (shown.some(b => b.dataset.subject === saved.matkul)) selectSubject(saved.matkul);
+}
+
+restorePicks();
+// Dipasang di document supaya jalan setelah handler pilihan selesai
+document.addEventListener("change", savePicks);
+document.addEventListener("click", savePicks);
 </script>
 </body>
 </html>
