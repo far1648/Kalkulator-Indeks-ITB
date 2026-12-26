@@ -1,0 +1,756 @@
+{
+  "courses": {
+    "PLACEHOLDER": {
+      "name": "Placeholder, data asli belum dimiliki",
+      "sks": 0,
+      "weights": [["UTS", 30], ["UAS", 30], ["Kuis", 30], ["Tugas", 10]],
+      "idx": [80, 75, 70, 65, 60, 55],
+      "idxResmi": false
+    },
+    "WI1101": {
+      "name": "Pancasila",
+      "sks": 2,
+      "weights": [["Kuliah Umum", 5], ["UTS", 25], ["Kehadiran", 10], ["Studi Kasus", 10], ["Proyek", 50]],
+      "idx": [85, 80, 75, 70, 60, 55],
+      "idxResmi": true
+    },
+    "WI2001": {
+      "name": "Pengenalan Rekayasa dan Desain",
+      "sks": 3,
+      "weights": [["Kuis", 5], ["Tugas Individu", 15], ["UTS", 20], ["Proyek", 45], ["Presentasi/Keaktifan", 15]],
+      "idx": [80, 75, 70, 65, 60, 55],
+      "idxResmi": true
+    },
+    "WI2002": {
+      "name": "Literasi Data dan AI",
+      "sks": 2,
+      "weights": [["UTS", 30], ["PR/Tugas", 10], ["Kuis", 20], ["Tugas Besar", 40]],
+      "idx": [80, 73, 65, 57, 50, 35],
+      "idxResmi": true
+    },
+    "MA1201": {
+      "name": "Matematika IIA (Sains dan Rekayasa)",
+      "sks": 4,
+      "weights": [["UTS", 35], ["UAS", 35], ["KBF", 10], ["Proyek", 10], ["PR/Keaktifan", 10]],
+      "idx": [80, 73, 65, 57, 50, 35],
+      "idxResmi": true
+    },
+    "FI1201": {
+      "name": "Fisika Dasar IIA",
+      "sks": 0,
+      "weights": [["UTS", 30], ["UAS", 30], ["Tugas", 15], ["Kuis", 15], ["LCE", 10]],
+      "idx": [75, 68, 60, 55, 50, 45],
+      "idxResmi": true
+    },
+    "FI1204": {
+      "name": "Laboratorium Fisika Dasar II",
+      "sks": 1,
+      "weights": [["Tugas Pendahuluan", 15], ["Tes Awal", 15], ["Aktivitas", 20], ["Laporan Praktikum", 30], ["Research Based Learning", 20]],
+      "idx": [75, 68, 60, 55, 50, 45],
+      "idxResmi": true
+    },
+    "KI1201": {
+      "name": "Kimia Dasar 2A",
+      "sks": 3,
+      "weights": [["Kuis", 20], ["Praktikum", 20], ["UTS", 30], ["UAS", 30]],
+      "idx": [75, 68, 60, 53, 45, 38],
+      "idxResmi": true
+    },
+    "KI1204": {
+      "name": "Kimia Dasar 2D",
+      "sks": 2,
+      "weights": [["UTS", 35], ["UAS", 35], ["Kuis", 30]],
+      "idx": [75, 68, 60, 53, 45, 38],
+      "idxResmi": true
+    },
+    "IF1220": {
+      "name": "Matematika Diskrit",
+      "sks": 3,
+      "weights": [["UTS", 30], ["UAS", 30], ["Kuis", 30], ["Makalah", 7.5], ["Kehadiran", 2.5]],
+      "idx": [80, 75, 70, 65, 55, 50],
+      "idxResmi": false
+    }
+  },
+  "tree": {
+    "FMIPA-M": {
+      "name": "Fakultas Matematika dan Ilmu Pengetahuan Alam - Matematika",
+      "jurusan": {
+        "Matematika": {
+          "semester": {
+            "1": [],
+            "2": ["MA1201", "FI1201", "KI1201", "WI2001", "WI2002"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Aktuaria": {
+          "semester": {
+            "1": [],
+            "2": ["MA1201", "FI1201", "KI1204", "WI2002", "WI2001"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "FMIPA-IPA": {
+      "name": "Fakultas Matematika dan Ilmu Pengetahuan Alam - IPA",
+      "jurusan": {
+        "Fisika": {
+          "semester": {
+            "1": [],
+            "2": ["FI1201", "FI1204", "MA1201", "KI1201", "WI2001"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Astronomi": {
+          "semester": {
+            "1": [],
+            "2": ["MA1201", "FI1201", "WI2001", "WI2002", "KI1201"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Kimia": {
+          "semester": {
+            "1": [],
+            "2": ["FI1201", "KI1201", "MA1201", "WI2002", "WI2001", "WI1204"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "SITH-S": {
+      "name": "Sekolah Ilmu dan Teknologi Hayati - Sains",
+      "jurusan": {
+        "Mikrobiologi": {
+          "semester": {
+            "1": [],
+            "2": ["WI2001", "WI2002", "WI2003", "WI2004", "WI2005", "BI1201", "BI1203", "BM1201", "KI1203"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Biologi": {
+          "semester": {
+            "1": [],
+            "2": ["BI1201", "BI1203", "WI2002", "BI1204", "WI2001", "WI2005", "WI2004", "KI1203"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "SITH-R": {
+      "name": "Sekolah Ilmu dan Teknologi Hayati - Rekayasa",
+      "jurusan": {
+        "Rekayasa Hayati": {
+          "semester": {
+            "1": [],
+            "2": ["BE1201", "WI2001", "WI2005", "WI2003", "BI1202", "MA1201", "KI1201"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Rekayasa Pertanian": {
+          "semester": {
+            "1": [],
+            "2": ["BA1203", "WI2001", "WI2005", "WI2006", "BI1202", "WI2002"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Rekayasa Kehutanan": {
+          "semester": {
+            "1": [],
+            "2": ["WI2001", "WI2005", "WI2004", "BI1202", "BW1201", "BW1202", "KI1201"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknologi Pasca Panen": {
+          "semester": {
+            "1": [],
+            "2": ["PP1201", "BI1202", "WI2001", "WI2002", "WI2005", "WI2006"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "SF": {
+      "name": "Sekolah Farmasi",
+      "jurusan": {
+        "Sains dan Teknologi Farmasi": {
+          "semester": {
+            "1": [],
+            "2": ["WI2001", "WI2002", "WI2003", "WI2005", "WI2006", "FA1201", "FA1221", "FA1241"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Farmasi Klinik dan Komunitas": {
+          "semester": {
+            "1": [],
+            "2": ["FA1201", "FA1221", "FA1241", "WI2001", "WI2002", "WI2003", "WI2005", "WI2006"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "FTTM": {
+      "name": "Fakultas Teknik Pertambangan dan Perminyakan",
+      "jurusan": {
+        "Teknik Pertambangan": {
+          "semester": {
+            "1": [],
+            "2": ["WI2005", "WI2002", "MA1204", "FI1201", "KI1201", "WI2001", "WI2003", "GL1201"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Perminyakan": {
+          "semester": {
+            "1": [],
+            "2": ["WI2004", "WI2005", "WI2002", "MG2031", "MA1204", "WI2001", "GL1201"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Geofisika": {
+          "semester": {
+            "1": [],
+            "2": ["TG1201", "GL1201", "MA1204", "WI2001", "WI2005", "WI2002", "WI2003"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Metalurgi": {
+          "semester": {
+            "1": [],
+            "2": ["MA1201", "FI1201", "KI1201", "WI2001", "WI2003", "WI2004", "WI2005"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "FITB": {
+      "name": "Fakultas Ilmu dan Teknologi Kebumian",
+      "jurusan": {
+        "Teknik Geologi": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Meteorologi": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Oseanografi": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Geodesi dan Geomatika": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "FTI-RI": {
+      "name": "Fakultas Teknologi Industri - Rekayasa Industri",
+      "jurusan": {
+        "Teknik Industri": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Manajemen Rekayasa": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "FTI-SP": {
+      "name": "Fakultas Teknologi Industri - Sistem dan Pemrosesan",
+      "jurusan": {
+        "Teknik Kimia": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Fisika": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Pangan": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Bioenergi dan Kemurgi": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "STEI-K": {
+      "name": "Sekolah Teknik Elektro dan Informatika - Komputasi",
+      "jurusan": {
+        "Teknik Informatika": {
+          "semester": {
+            "1": [],
+            "2": ["IF1220", "WI1101", "WI2002"],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Sistem dan Teknologi Informasi": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "STEI-R": {
+      "name": "Sekolah Teknik Elektro dan Informatika - Rekayasa",
+      "jurusan": {
+        "Teknik Elektro": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Tenaga Listrik": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Telekomunikasi": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Biomedis": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "FTMD": {
+      "name": "Fakultas Teknik Mesin dan Dirgantara",
+      "jurusan": {
+        "Teknik Mesin": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Dirgantara": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Material": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "FTSL": {
+      "name": "Fakultas Teknik Sipil dan Lingkungan",
+      "jurusan": {
+        "Teknik Sipil": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Lingkungan": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik Kelautan": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Rekayasa Infrastruktur Lingkungan": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Teknik dan Pengelolaan Sumber Daya Air": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "SAPPK": {
+      "name": "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+      "jurusan": {
+        "Arsitektur": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Perencanaan Wilayah dan Kota": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "FSRD": {
+      "name": "Fakultas Seni Rupa Dan",
+      "jurusan": {
+        "Seni Rupa": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Kriya": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Desain Interior": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Desain Komunikasi Visual": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Desain Produk": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    },
+    "SBM": {
+      "name": "Sekolah Bisnis dan Manajemen",
+      "jurusan": {
+        "Manajemen": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        },
+        "Kewirausahaan": {
+          "semester": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": []
+          }
+        }
+      }
+    }
+  }
+}
