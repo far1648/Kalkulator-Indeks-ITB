@@ -74,6 +74,19 @@ const COURSES = {
         idx: [80, 75, 70, 65, 60, 55],
         idxResmi: false
     },
+    WI1101: {
+        name: "Pancasila",
+        sks: 2,
+        weights: [
+            ["Kuliah Umum", 5],
+            ["UTS", 25],
+            ["Kehadiran", 10],
+            ["Studi Kasus", 10],
+            ["Proyek", 50]
+        ],
+        idx: [85, 80, 75, 70, 60, 55],
+        idxResmi: true
+    },
     WI2001: {
         name: "Pengenalan Rekayasa dan Desain",
         sks: 3,
@@ -99,19 +112,6 @@ const COURSES = {
         idx: [80, 73, 65, 57, 50, 35],
         idxResmi: true 
     },
-    WI1101: {
-        name: "Pancasila",
-        sks: 2,
-        weights: [
-            ["Kuliah Umum", 5],
-            ["UTS", 25],
-            ["Kehadiran", 10],
-            ["Studi Kasus", 10],
-            ["Proyek", 50]
-        ],
-        idx: [85, 80, 75, 70, 60, 55],
-        idxResmi: true
-    },
     MA1201: {
         name: "Matematika IIA (Sains dan Rekayasa)",
         sks: 4,
@@ -123,6 +123,55 @@ const COURSES = {
             ["PR/Keaktifan", 10]
         ],
         idx: [80, 73, 65, 57, 50, 35],
+        idxResmi: true
+    },
+    FI1201: {
+        name: "Fisika Dasar IIA",
+        sks: 0,
+        weights: [
+            ["UTS", 30],
+            ["UAS", 30],
+            ["Tugas", 15],
+            ["Kuis", 15],
+            ["LCE", 10]
+        ],
+        idx: [75, 68, 60, 55, 50, 45],
+        idxResmi: true
+    },
+    FI1204: {
+        name: "Laboratorium Fisika Dasar II",
+        sks: 1,
+        weights: [
+            ["Tugas Pendahuluan", 15],
+            ["Tes Awal", 15],
+            ["Aktivitas", 20],
+            ["Laporan Praktikum", 30],
+            ["Research Based Learning", 20]
+        ],
+        idx: [75, 68, 60, 55, 50, 45],
+        idxResmi: true
+    },
+    KI1201: {
+        name: "Kimia Dasar 2A",
+        sks: 3,
+        weights: [
+            ["Kuis", 20],
+            ["Praktikum", 20],
+            ["UTS", 30],
+            ["UAS", 30]
+        ],
+        idx: [75, 68, 60, 53, 45, 38],
+        idxResmi: true
+    },
+    KI1204: {
+        name: "Kimia Dasar 2D",
+        sks: 2,
+        weights: [
+            ["UTS", 35],
+            ["UAS", 35],
+            ["Kuis", 30],
+        ],
+        idx: [75, 68, 60, 53, 45, 38],
         idxResmi: true
     },
     IF1220: {
@@ -147,13 +196,15 @@ const TREE = {
             "Matematika": {
                 semester: {
                     1: [], 
-                    2: ["MA1201", "WI2001"], 
+                    2: ["MA1201", "FI1201", "KI1201", "WI2001", "WI2002"], 
                     3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Aktuaria": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["MA1201", "FI1201", "KI1204", "WI2002", "WI2001"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
         }
@@ -163,17 +214,23 @@ const TREE = {
         jurusan: {
             "Fisika": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
-                }
-            },
-            "Kimia": {
-                semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["FI1201", "FI1204", "MA1201", "KI1201", "WI2001"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
             "Astronomi": {
                 semester: {
-                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                    1: [], 
+                    2: ["MA1201", "FI1201", "WI2001", "WI2002", "KI1201"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Kimia": {
+                semester: {
+                    1: [], 
+                    2: ["FI1201", "KI1201", "MA1201", "WI2002", "WI2001", "WI1204"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             }
         }
