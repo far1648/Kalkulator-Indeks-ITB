@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>Kalkulator Nilai Jurusan · Kalkulator Indeks ITB</title>
 <style>
@@ -62,20 +62,44 @@ main{max-width:760px;margin:auto}.eyebrow{color:var(--accent);font-size:.8rem;le
 </main>
 <script>
 const COURSES = {
-    matdis: {
-        name: "Matematika Diskrit",
-        sks: 3,
+    PLACEHOLDER: {
+        name: "Placeholder, data asli belum dimiliki",
+        sks: 0,
         weights: [
             ["UTS", 30],
             ["UAS", 30],
             ["Kuis", 30],
-            ["Makalah", 7.5],
-            ["Kehadiran", 2.5]
+            ["Tugas", 10]
         ],
-        idx: [80, 75, 70, 65, 55, 50],
+        idx: [80, 75, 70, 65, 60, 55],
         idxResmi: false
     },
-    pancasila: {
+    WI2001: {
+        name: "Pengenalan Rekayasa dan Desain",
+        sks: 3,
+        weights: [
+            ["Kuis", 5],
+            ["Tugas Individu", 15],
+            ["UTS", 20],
+            ["Proyek", 45],
+            ["Presentasi/Keaktifan", 15]
+        ],
+        idx: [80, 75, 70, 65, 60, 55],
+        idxResmi: true
+    },
+    WI2002: {
+        name: "Literasi Data dan AI",
+        sks: 2,
+        weights: [
+            ["UTS", 30],
+            ["PR/Tugas", 10],
+            ["Kuis", 20], 
+            ["Tugas Besar", 40]
+        ],
+        idx: [80, 73, 65, 57, 50, 35],
+        idxResmi: true 
+    },
+    WI1101: {
         name: "Pancasila",
         sks: 2,
         weights: [
@@ -88,28 +112,211 @@ const COURSES = {
         idx: [85, 80, 75, 70, 60, 55],
         idxResmi: true
     },
-    wi2002: {
-        name: "Literasi Data dan AI",
-        sks: 2,
+    IF1220: {
+        name: "Matematika Diskrit",
+        sks: 3,
         weights: [
             ["UTS", 30],
-            ["PR/Tugas", 10],
-            ["Kuis", 20], 
-            ["Tugas Besar", 40]
+            ["UAS", 30],
+            ["Kuis", 30],
+            ["Makalah", 7.5],
+            ["Kehadiran", 2.5]
         ],
-        idx: [80, 73, 65, 57, 50, 35],
-        idxResmi: true 
+        idx: [80, 75, 70, 65, 55, 50],
+        idxResmi: false
     }
 };
 
 const TREE = {
+    "FMIPA-M": {
+        name: "Fakultas Matematika dan Ilmu Pengetahuan Alam - Matematika",
+        jurusan: {
+            "Matematika": {
+                semester: {
+                    1: [], 
+                    2: ["WI2001"], 
+                    3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Aktuaria": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+        }
+    },
+    "FMIPA-IPA": {
+        name: "Fakultas Matematika dan Ilmu Pengetahuan Alam - IPA",
+        jurusan: {
+            "Fisika": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Kimia": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Astronomi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "SITH-S": {
+        name: "Sekolah Ilmu dan Teknologi Hayati - Sains",
+        jurusan: {
+            "Biologi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Mikrobiologi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "SITH-R": {
+        name: "Sekolah Ilmu dan Teknologi Hayati - Rekayasa",
+        jurusan: {
+            "Rekayasa Hayati": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Rekayasa Pertanian": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Rekayasa Kehutanan": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknologi Pasca Panen": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "SF": {
+        name: "Sekolah Farmasi",
+        jurusan: {
+            "Sains dan Teknologi Farmasi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Farmasi Klinik dan Komunitas": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "FTTM": {
+        name: "Fakultas Teknik Pertambangan dan Perminyakan",
+        jurusan: {
+            "Teknik Pertambangan": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Perminyakan": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Geofisika": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Metalurgi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+        }
+    },
+    "FITB": {
+        name: "Fakultas Ilmu dan Teknologi Kebumian",
+        jurusan: {
+            "Teknik Geologi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Meteorologi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Oseanografi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Geodesi dan Geomatika": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "FTI-RI": {
+        name: "Fakultas Teknologi Industri - Rekayasa Industri",
+        jurusan: {
+            "Teknik Industri": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Manajemen Rekayasa": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "FTI-SP": {
+        name: "Fakultas Teknologi Industri - Sistem dan Pemrosesan",
+        jurusan: {
+            "Teknik Kimia": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Fisika": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Pangan": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Bioenergi dan Kemurgi": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
     "STEI-K": {
-        name: "Sekolah Teknik Elektro dan Informatika - Komputasi (Kampus Ganesha)",
+        name: "Sekolah Teknik Elektro dan Informatika - Komputasi",
         jurusan: {
             "Teknik Informatika": {
                 semester: {
                     1: [],
-                    2: ["matdis", "pancasila", "wi2002"],
+                    2: ["IF1220", "WI1101", "WI2002"],
                     3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             }, 
@@ -121,7 +328,7 @@ const TREE = {
         }        
     },
     "STEI-R": {
-        name: "Sekolah Teknik Elektro dan Informatika - Rekayasa (Kampus Ganesha)",
+        name: "Sekolah Teknik Elektro dan Informatika - Rekayasa",
         jurusan: {
             "Teknik Elektro": {
                 semester: {
@@ -139,6 +346,116 @@ const TREE = {
                 }
             },
             "Teknik Biomedis": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "FTMD": {
+        name: "Fakultas Teknik Mesin dan Dirgantara",
+        jurusan: {
+            "Teknik Mesin": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Dirgantara": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Material": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "FTSL": {
+        name: "Fakultas Teknik Sipil dan Lingkungan",
+        jurusan: {
+            "Teknik Sipil": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Lingkungan": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik Kelautan": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Rekayasa Infrastruktur Lingkungan": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Teknik dan Pengelolaan Sumber Daya Air": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "SAPPK": {
+        name: "Sekolah Arsitektur, Perencanaan dan Pengembangan Kebijakan",
+        jurusan: {
+            "Arsitektur": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Perencanaan Wilayah dan Kota": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "FSRD": {
+        name: "Fakultas Seni Rupa Dan",
+        jurusan: {
+            "Seni Rupa": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Kriya": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Desain Interior": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Desain Komunikasi Visual": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Desain Produk": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            }
+        }
+    },
+    "SBM": {
+        name: "Sekolah Bisnis dan Manajemen", 
+        jurusan: {
+            "Manajemen": {
+                semester: {
+                    1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
+                }
+            },
+            "Kewirausahaan": {
                 semester: {
                     1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
