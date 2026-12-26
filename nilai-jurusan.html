@@ -87,8 +87,19 @@ const COURSES = {
         ],
         idx: [80, 75, 70, 65, 55, 50],
         idxResmi: false
+    },
+    wi2002: {
+        name: "Literasi Data dan AI",
+        sks: 2,
+        weights: [
+            ["UTS", 30],
+            ["PR/Tugas", 10],
+            ["Kuis", 20], 
+            ["Tugas Besar", 40]
+        ],
+        idx: [80, 73, 65, 57, 50, 35],
+        idxResmi: true 
     }
-
 };
 
 const TREE = {
@@ -98,7 +109,7 @@ const TREE = {
             "Teknik Informatika": {
                 semester: {
                     1: [],
-                    2: ["matdis", "pancasila"],
+                    2: ["matdis", "pancasila", "wi2002"],
                     3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             }
