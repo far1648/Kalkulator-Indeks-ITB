@@ -108,16 +108,18 @@ a{color:var(--accent);font-weight:600}
 .topnav a{flex:1;text-align:center;padding:10px 8px;border-radius:9px;color:var(--muted);font-weight:700;font-size:.92rem;text-decoration:none}
 .topnav a:hover{color:var(--text)}
 .topnav a[aria-current="page"]{background:var(--accent);color:var(--onaccent,#102039)}
+@media(max-width:480px){.topnav a{font-size:.8rem;padding:9px 2px}}
 </style>
 </head>
 <body>
 
 <main>
   <nav class="topnav" aria-label="Pilih kalkulator">
-    <a href="index.html">Kalkulator Nilai</a>
-    <a href="ip-tpb.html" aria-current="page">Kalkulator IP TPB</a>
-    <a href="up.html">Kalkulator UP</a>
-</nav>
+    <a href="index.html">Nilai TPB</a>
+    <a href="ip-tpb.html" aria-current="page">IP TPB</a>
+    <a href="up.html">UP</a>
+    <a href="nilai-jurusan.html">Nilai Jurusan</a>
+  </nav>
   <div class="eyebrow">ITB · Academic helper</div>
   <h1 class="brand"><img class="brand-img" src="header.png" alt="Header Icon" onerror="this.style.display='none'">Kalkulator IP TPB</h1>
   <p class="muted">Pilih fakultasmu, masukkan indeks tiap mata kuliah, lalu lihat IP semester ini.</p>

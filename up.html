@@ -13,14 +13,17 @@ main{max-width:760px;margin:auto}.eyebrow{color:var(--accent);font-size:.8rem;le
 .topnav{display:flex;gap:8px;margin:0 0 18px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .topnav a{flex:1;text-align:center;padding:10px 8px;border-radius:9px;color:var(--muted);font-weight:700;font-size:.92rem;text-decoration:none}
 .topnav a:hover{color:var(--text)}
-.topnav a[aria-current="page"]{background:var(--accent);color:var(--onaccent,#102039)}</style>
+.topnav a[aria-current="page"]{background:var(--accent);color:var(--onaccent,#102039)}
+@media(max-width:480px){.topnav a{font-size:.8rem;padding:9px 2px}}
+</style>
 </head>
 <body>
 <main>
   <nav class="topnav" aria-label="Pilih kalkulator">
-    <a href="index.html">Kalkulator Nilai</a>
-    <a href="ip-tpb.html">Kalkulator IP TPB</a>
-    <a href="up.html" aria-current="page">Kalkulator UP</a>
+    <a href="index.html">Nilai TPB</a>
+    <a href="ip-tpb.html">IP TPB</a>
+    <a href="up.html" aria-current="page">UP</a>
+    <a href="nilai-jurusan.html">Nilai Jurusan</a>
   </nav>
   <div class="eyebrow">ITB · Academic helper</div>
   <h1>
