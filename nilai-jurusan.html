@@ -74,7 +74,21 @@ const COURSES = {
         ],
         idx: [80, 75, 70, 65, 55, 50],
         idxResmi: false
+    },
+    pancasila: {
+        name: "Pancasila",
+        sks: 2,
+        weights: [
+            ["Kuliah Umum", 5],
+            ["UTS", 25],
+            ["Kehadiran", 10],
+            ["Studi Kasus", 10],
+            ["Proyek", 50]
+        ],
+        idx: [80, 75, 70, 65, 55, 50],
+        idxResmi: false
     }
+
 };
 
 const TREE = {
@@ -84,7 +98,7 @@ const TREE = {
             "Teknik Informatika": {
                 semester: {
                     1: [],
-                    2: ["matdis"],
+                    2: ["matdis", "pancasila"],
                     3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             }
