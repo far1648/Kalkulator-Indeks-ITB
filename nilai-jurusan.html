@@ -112,6 +112,19 @@ const COURSES = {
         idx: [85, 80, 75, 70, 60, 55],
         idxResmi: true
     },
+    MA1201: {
+        name: "Matematika IIA (Sains dan Rekayasa)",
+        sks: 4,
+        weights: [
+            ["UTS", 35],
+            ["UAS", 35],
+            ["KBF", 10],
+            ["Proyek", 10],
+            ["PR/Keaktifan", 10]
+        ],
+        idx: [80, 73, 65, 57, 50, 35],
+        idxResmi: true
+    },
     IF1220: {
         name: "Matematika Diskrit",
         sks: 3,
@@ -134,7 +147,7 @@ const TREE = {
             "Matematika": {
                 semester: {
                     1: [], 
-                    2: ["WI2001"], 
+                    2: ["MA1201", "WI2001"], 
                     3: [], 4: [], 5: [], 6: [], 7:[], 8:[]
                 }
             },
